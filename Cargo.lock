@@ -575,7 +575,7 @@ dependencies = [
  "gobject-sys",
  "libc",
  "system-deps 9.0.0",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1149,18 +1149,18 @@ dependencies = [
 
 [[package]]
 name = "rncl"
-version = "0.4.1"
+version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60665a1b06c2ece936ae0bac4727a1b491a4e66cd5a75d77f18c01069a7dacfe"
+checksum = "a50c23801f3ebc726095e4f79d95b6c6b919a9d29b1065aacce989c0c6042c0b"
 dependencies = [
  "ruf",
 ]
 
 [[package]]
 name = "ruf"
-version = "0.4.1"
+version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fe80b943961728030434803f2b701b073a7cab5bf7de33ef9af339cbd8a6644"
+checksum = "5d906bb1997ba378084b2edbe04758a26bc2beeddf6c8d161a68e4b637e57f8d"
 dependencies = [
  "gdk4-macos",
  "gdk4-win32",
