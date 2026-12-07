@@ -17,6 +17,15 @@ name: Release
 on:
   push:
     tags: ["v*"]
+    # Cache vorwärmen: GitHub gibt einem Tag nur die Caches des Hauptzweigs
+    # (nicht die des letzten Tags) – ohne Lauf auf main baute jedes Release
+    # alle Abhängigkeiten neu. Läuft nur, wenn sich Abhängigkeiten oder dieser
+    # Workflow ändern (für Tags gelten `paths` nicht); veröffentlicht nichts.
+    # Warm the cache: a tag only sees the caches of the default branch, not
+    # those of the previous tag. Runs on main only when dependencies or this
+    # workflow change (`paths` does not apply to tags); publishes nothing.
+    branches: [main]
+    paths: [Cargo.lock, .github/workflows/release.yml]
   workflow_dispatch:
 
 permissions:
@@ -34,6 +43,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev libgtksourceview-5-dev
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Bauen
         run: cargo build --release --locked
       # Aufbau wie unter /usr (bin/, share/): passt für den DS-Launcher
@@ -95,6 +106,8 @@ jobs:
             mingw-w64-ucrt-x86_64-adwaita-icon-theme
             zip
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Bauen
         run: cargo build --release --locked
       - name: Paket mit GTK-Laufzeit
@@ -128,6 +141,8 @@ jobs:
         run: brew install gtk4 gtksourceview5 adwaita-icon-theme dylibbundler
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Bauen
         run: cargo build --release --locked
       - name: Paket als .app
