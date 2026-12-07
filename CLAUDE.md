@@ -35,3 +35,5 @@ einem visuellen Editor. Er ist eigenständig nutzbar und zugleich Teil des RAD-T
 - Die Nutzung durch KI-Assistenten mitdenken: Logik ohne Oberfläche als Bibliothek,
   Skill in `.agents/skills/ct-editor/`.
 - Lizenz: MIT OR Apache-2.0 (nach Wahl des Nutzers).
+- `CHANGELOG.md` (Keep a Changelog, englisch): Änderungen unter `[Unreleased]`, beim Release
+  wird daraus `[<Version>] – <Datum>` mit Vergleichslink.
