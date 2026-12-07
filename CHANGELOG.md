@@ -10,6 +10,8 @@ Commit-Messages.*
 
 ## [Unreleased]
 
+## [0.4.6] – 2026-12-08
+
 ### Changed
 - RUF/RNCL 0.4.3 (window height on Windows after File > Quit, window fixes on Windows and macOS).
 - Skill in English.
@@ -68,7 +70,8 @@ First release as its own repository.
 - Program icons for Windows (`.ico` in the `.exe`) and macOS (`.icns`); runs natively on Wayland.
 - Release packages for Linux, Windows and macOS.
 
-[Unreleased]: https://github.com/Freya-TDE/CT-E/compare/v0.4.5...HEAD
+[Unreleased]: https://github.com/Freya-TDE/CT-E/compare/v0.4.6...HEAD
+[0.4.6]: https://github.com/Freya-TDE/CT-E/compare/v0.4.5...v0.4.6
 [0.4.5]: https://github.com/Freya-TDE/CT-E/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/Freya-TDE/CT-E/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/Freya-TDE/CT-E/compare/v0.4.2...v0.4.3
